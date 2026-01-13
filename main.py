@@ -39,16 +39,31 @@ def main():
       for event in pygame.event.get():
         if event.type == pygame.QUIT:
           return
-  
+
+      #updates everything in updatable container  
       updatable.update(dt)
+      
+      # player collision check
       for asteroid in asteroids:
         if asteroid.collides_with(player):
           log_event("player_hit")
           print("Game over!")
           sys.exit()
+      
+      # shot collision check
+      for asteroid in asteroids:
+        for shot in shots:
+          if asteroid.collides_with(shot):
+            log_event("asteroid_shot")
+            asteroid.kill()
+            shot.kill()
+
       screen.fill("black")
+      
+      # draws everything in drawable container
       for d in drawable:
         d.draw(screen)
+      
       pygame.display.flip()
 
       # limit framerate to 60 FPS
